@@ -16,13 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
     $file = $_FILES['avatar'];
 
     if ($file['error'] !== UPLOAD_ERR_OK) {
-        $message = 'Ошибка загрузки файла';
+        $message = t('upload.upload_error');
         $messageType = 'error';
     } elseif ($file['size'] > 2 * 1024 * 1024) {
-        $message = 'Максимальный размер — 2 МБ';
+        $message = t('upload.file_too_large');
         $messageType = 'error';
     } else {
-        // Проверяем реальный MIME-тип по содержимому (не доверяем клиенту!)
+        // Проверяем реальный MIME-тип по содержимому, а не по расширению из запроса
         $finfo = new finfo(FILEINFO_MIME_TYPE);
         $mime = $finfo->file($file['tmp_name']);
 
@@ -34,10 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
         ];
 
         if (!isset($allowed[$mime]) || !getimagesize($file['tmp_name'])) {
-            $message = 'Разрешены только PNG, JPG, WEBP или GIF';
+            $message = t('upload.type_error');
             $messageType = 'error';
         } else {
-            // Случайное имя файла
+            // Формируем случайное имя файла
             $newName = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
             $uploadDir = __DIR__ . '/uploads/avatars/';
 
@@ -47,11 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
 
             if (move_uploaded_file($file['tmp_name'], $uploadDir . $newName)) {
                 // Удаляем старую аватарку
-                if (!empty($user['avatar'])) {
+                if (!empty($user['avatar']) && preg_match('/^[a-f0-9]{32}\.(png|jpg|webp|gif)$/', $user['avatar'])) {
                     $oldPath = $uploadDir . $user['avatar'];
-                    if (file_exists($oldPath) && preg_match('/^[a-f0-9]{32}\.(png|jpg|webp|gif)$/', $user['avatar'])) {
-                        unlink($oldPath);
-                    }
+                    if (file_exists($oldPath)) unlink($oldPath);
                 }
 
                 // Обновляем БД
@@ -66,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
                 header('Location: AccountPage.php?updated=1');
                 exit();
             } else {
-                $message = 'Не удалось сохранить файл';
+                $message = t('upload.save_error');
                 $messageType = 'error';
             }
         }
@@ -77,22 +75,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
 $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar'] : '/images/interface/default-avatar.png';
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= $lang ?>">
 
 <head>
     <meta charset="utf-8">
-    <title>Сменить аватарку</title>
+    <title><?= t('upload.title') ?></title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar">Мяу</div>
+            <div class="search-bar"><?= t('nav.meow') ?></div>
             <ul>
-                <li><a href="index.php"><span>Во что поиграть?</span></a></li>
-                <li><a href="ListPage.php"><span>Список игр</span></a></li>
-                <li><a href="ContactPage.html"><span>Контакты</span></a></li>
+                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
         <div class="nav-bottom">
@@ -101,13 +99,12 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
                     <img height="40" width="40" src="<?= htmlspecialchars($currentAvatar) ?>" alt="avatar">
                 </a>
             </div>
-            <div><a href="RulesPage.html">README</a></div>
         </div>
     </nav>
 
     <div class="lucky-page">
         <div class="upload-card">
-            <h2>Сменить аватарку</h2>
+            <h2><?= t('upload.title') ?></h2>
 
             <?php if ($message): ?>
                 <p class="upload-message <?= $messageType ?>">
@@ -123,16 +120,16 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
             <form method="POST" enctype="multipart/form-data" id="avatarForm">
                 <input type="file" name="avatar" id="avatarInput" accept="image/png,image/jpeg,image/webp,image/gif"
                     required>
-                <p class="upload-hint">PNG, JPG, WEBP или GIF, до 2 МБ</p>
-                <button type="submit" class="luck">Загрузить</button>
+                <p class="upload-hint"><?= t('upload.format_hint') ?></p>
+                <button type="submit" class="luck"><?= t('upload.upload_file') ?></button>
             </form>
 
-            <a href="AccountPage.php" class="back-link">← Вернуться к профилю</a>
+            <a href="AccountPage.php" class="back-link"><?= t('upload.back_to_profile') ?></a>
         </div>
     </div>
 
     <script>
-        // Превью аватарки перед загрузкой
+        // Предпросмотр выбранного аватара перед загрузкой
         const input = document.getElementById('avatarInput');
         const preview = document.getElementById('previewImage');
 
@@ -147,6 +144,8 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
             }
         });
     </script>
+
+    <?php require __DIR__ . '/i18n/ui.php'; ?>
 </body>
 
 </html>

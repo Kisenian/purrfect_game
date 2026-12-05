@@ -1,13 +1,33 @@
 :root {
+    /* Тёмная тема по умолчанию */
     --main-bg-color: #3A3C3B;
     --fill-color: #FBEDE0;
     --accent: #D03231;
+
+    /* Поверхности и границы */
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-strong: rgba(255, 255, 255, 0.1);
+    --surface-input: rgba(0, 0, 0, 0.3);
+    --border: rgba(255, 255, 255, 0.12);
+    --muted: #aaa;
+    --nav-bg: rgba(255, 255, 255, 0.1);
+    --nav-hover: rgba(255, 255, 255, 0.2);
 }
 
 body.light-theme {
+    /* Светлая (бежевая) тема */
     --main-bg-color: #FBEDE0;
     --fill-color: #3A3C3B;
     --accent: #D03231;
+
+    --surface: rgba(0, 0, 0, 0.06);
+    --surface-strong: rgba(0, 0, 0, 0.1);
+    --surface-input: rgba(0, 0, 0, 0.08);
+    --border: rgba(0, 0, 0, 0.15);
+    --muted: #6b6b6b;
+    /* Тёмно-бежевая подложка навигации для контраста с фоном */
+    --nav-bg: rgba(90, 60, 40, 0.25);
+    --nav-hover: rgba(90, 60, 40, 0.35);
 }
 
 body {

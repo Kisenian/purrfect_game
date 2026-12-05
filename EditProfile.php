@@ -4,126 +4,172 @@ require_once __DIR__ . '/api/dp.php';
 require_once __DIR__ . '/api/session_handler.php';
 require_once __DIR__ . '/api/auth.php';
 
-// Если пользователь уже вошёл, перенаправляем его в профиль
-if (isLoggedIn()) {
-    header("Location: AccountPage.php");
-    exit();
-}
+$is_logged_in = isLoggedIn();
+requireLogin();
+$user = getCurrentUser();
 
-$error = '';
+$message = '';
+$messageType = '';
+
+// Текущая аватарка для превью
+$currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . htmlspecialchars($user['avatar']) : '/images/interface/default-avatar.png';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $username = trim($_POST['username'] ?? '');
-    $display_name = trim($_POST['display_name'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $confirm_password = $_POST['confirm_password'] ?? '';
+    $new_display_name = trim($_POST['display_name'] ?? $user['display_name']);
+    $new_username = trim($_POST['username'] ?? $user['username']);
+    $update_avatar = false;
+    $new_avatar_name = $user['avatar'];
 
-    // 1. Базовая валидация
-    if (empty($email) || empty($username) || empty($display_name) || empty($password) || empty($confirm_password)) {
-        $error = "Все поля обязательны для заполнения";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = "Некорректный формат Email";
-    } elseif ($password !== $confirm_password) {
-        $error = "Пароли не совпадают";
-    } elseif (strlen($password) < 6) {
-        $error = "Пароль должен быть не менее 6 символов";
-    } else {
-        // 2. Проверка уникальности ТОЛЬКО для логина и email
-        $stmt = $conn->prepare("SELECT id FROM users WHERE username = ? OR email = ?");
-        $stmt->bind_param("ss", $username, $email);
-        $stmt->execute();
-        $result = $stmt->get_result();
+    // Обработка загрузки нового аватара, если файл был выбран
+    if (isset($_FILES['avatar']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK) {
+        $file = $_FILES['avatar'];
 
-        if ($result->num_rows > 0) {
-            // Уточняем, что именно занято, для лучшего UX
-            $check_user = $conn->prepare("SELECT id FROM users WHERE username = ?");
-            $check_user->bind_param("s", $username);
-            $check_user->execute();
-
-            if ($check_user->get_result()->num_rows > 0) {
-                $error = "Этот логин (username) уже занят. Выберите другой.";
-            } else {
-                $error = "Этот Email уже зарегистрирован. Попробуйте войти.";
-            }
+        if ($file['size'] > 2 * 1024 * 1024) {
+            $message = t('profile.avatar_too_large');
+            $messageType = 'error';
         } else {
-            // 3. Всё отлично! Хешируем пароль и создаём пользователя
-            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $mime = $finfo->file($file['tmp_name']);
+            $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/gif' => 'gif'];
 
-            // Вставляем email, username, display_name и password_hash (avatar пока NULL)
-            $stmt = $conn->prepare("INSERT INTO users (email, username, display_name, password_hash) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("ssss", $email, $username, $display_name, $password_hash);
+            if (!isset($allowed[$mime]) || !getimagesize($file['tmp_name'])) {
+                $message = t('profile.avatar_type_error');
+                $messageType = 'error';
+            } else {
+                $new_avatar_name = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+                $update_avatar = true;
+            }
+        }
+    }
+
+    // Если ошибок загрузки файла не было, обновляем данные
+    if ($messageType !== 'error') {
+        // Проверяем уникальность логина, если он был изменён
+        if ($new_username !== $user['username']) {
+            $stmt = $conn->prepare("SELECT id FROM users WHERE username = ? AND id != ?");
+            $stmt->bind_param("si", $new_username, $user['id']);
+            $stmt->execute();
+            if ($stmt->get_result()->num_rows > 0) {
+                $message = t('profile.username_taken');
+                $messageType = 'error';
+            }
+        }
+
+        if ($messageType !== 'error') {
+            $stmt = $conn->prepare("UPDATE users SET display_name = ?, username = ?, avatar = ? WHERE id = ?");
+            $stmt->bind_param("sssi", $new_display_name, $new_username, $new_avatar_name, $user['id']);
 
             if ($stmt->execute()) {
-                // Успешная регистрация -> перенаправляем на страницу входа
-                header("Location: LoginPage.php?registered=1");
+                // Если аватар был заменён, переносим файл и удаляем старый
+                if ($update_avatar) {
+                    $uploadDir = __DIR__ . '/uploads/avatars/';
+                    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+
+                    move_uploaded_file($_FILES['avatar']['tmp_name'], $uploadDir . $new_avatar_name);
+
+                    $oldPath = $uploadDir . $user['avatar'];
+                    if (!empty($user['avatar']) && preg_match('/^[a-f0-9]{32}\.(png|jpg|webp|gif)$/', $user['avatar']) && file_exists($oldPath)) {
+                        unlink($oldPath);
+                    }
+                }
+
+                // Обновляем данные в сессии
+                $_SESSION['display_name'] = $new_display_name;
+                $_SESSION['username'] = $new_username;
+                $_SESSION['avatar'] = $new_avatar_name;
+
+                header('Location: AccountPage.php?updated=1');
                 exit();
             } else {
-                $error = "Ошибка при регистрации. Попробуйте позже.";
-                error_log("DB Registration Error: " . $conn->error);
+                $message = t('profile.save_error');
+                $messageType = 'error';
             }
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= $lang ?>">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Регистрация</title>
+    <meta charset="utf-8">
+    <title><?= t('profile.title') ?></title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Упрощённый навбар для страниц авторизации -->
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar">Мяу</div>
+            <div class="search-bar"><?= t('nav.meow') ?></div>
             <ul>
-                <li><a href="index.php"><span>Во что поиграть?</span></a></li>
-                <li><a href="ListPage.php"><span>Список игр</span></a></li>
+                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
+        </div>
+        <div class="nav-bottom">
+            <div class="user-avatar">
+                <a href="AccountPage.php">
+                    <img height="40" width="40" src="<?= $currentAvatar ?>" alt="avatar">
+                </a>
+            </div>
         </div>
     </nav>
 
-    <div class="login-form"
-        style="max-width: 450px; margin: 50px auto; padding: 40px; background: rgba(255,255,255,0.05); border-radius: 16px; text-align: center; color: var(--fill-color);">
-        <h2>Создать аккаунт</h2>
+    <div class="lucky-page">
+        <div class="upload-card" style="max-width: 500px;">
+            <h2><?= t('profile.title') ?></h2>
 
-        <?php if ($error): ?>
-            <div class="error"
-                style="color: #ff6b6b; margin-bottom: 16px; padding: 10px; background: rgba(255,0,0,0.1); border-radius: 8px;">
-                <?= htmlspecialchars($error) ?>
-            </div>
-        <?php endif; ?>
+            <?php if ($message): ?>
+                <p class="upload-message <?= $messageType ?>"><?= htmlspecialchars($message) ?></p>
+            <?php endif; ?>
 
-        <form method="POST" style="display: flex; flex-direction: column; gap: 16px;">
-            <input type="email" name="email" placeholder="Email" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+            <form method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 16px; text-align: left;">
 
-            <input type="text" name="username" placeholder="Логин (уникальный, латиница, без пробелов)" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+                <div>
+                    <label style="color: #aaa; font-size: 14px;"><?= t('profile.display_name') ?></label>
+                    <input type="text" name="display_name" value="<?= htmlspecialchars($user['display_name'] ?: $user['username']) ?>" required
+                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; box-sizing: border-box;">
+                </div>
 
-            <!-- НОВОЕ ПОЛЕ: Отображаемое имя -->
-            <input type="text" name="display_name"
-                placeholder="Отображаемое имя (никнейм, можно с пробелами и эмодзи 😺)" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+                <div>
+                    <label style="color: #aaa; font-size: 14px;"><?= t('profile.username') ?></label>
+                    <input type="text" name="username" value="<?= htmlspecialchars($user['username']) ?>" required
+                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; box-sizing: border-box;">
+                </div>
 
-            <input type="password" name="password" placeholder="Пароль (мин. 6 символов)" required minlength="6"
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+                <div>
+                    <label style="color: #aaa; font-size: 14px;"><?= t('profile.avatar') ?></label>
+                    <div class="avatar-preview" style="margin: 12px auto;">
+                        <img id="previewImage" src="<?= $currentAvatar ?>" alt="avatar">
+                    </div>
+                    <input type="file" name="avatar" id="avatarInput" accept="image/png,image/jpeg,image/webp,image/gif"
+                        style="color: var(--fill-color); font-size: 14px;">
+                    <p class="upload-hint" style="text-align: center;"><?= t('profile.avatar_format_hint') ?></p>
+                </div>
 
-            <input type="password" name="confirm_password" placeholder="Повторите пароль" required minlength="6"
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+                <button type="submit" class="luck" style="width: 100%; margin-top: 8px;"><?= t('profile.save') ?></button>
+            </form>
 
-            <button type="submit" class="luck" style="width: 100%; margin-top: 8px;">Зарегистрироваться</button>
-        </form>
-
-        <p style="margin-top: 24px; color: #aaa; font-size: 14px;">
-            Уже есть аккаунт? <a href="LoginPage.php"
-                style="color: var(--accent); text-decoration: none; font-weight: 600;">Войти</a>
-        </p>
+            <a href="AccountPage.php" class="back-link" style="display: block; text-align: center; margin-top: 20px;"><?= t('profile.back_to_profile') ?></a>
+        </div>
     </div>
+
+    <script>
+        // Предпросмотр выбранного аватара перед загрузкой
+        const input = document.getElementById('avatarInput');
+        const preview = document.getElementById('previewImage');
+        input.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => { preview.src = event.target.result; };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+    <?php require __DIR__ . '/i18n/ui.php'; ?>
 </body>
 
 </html>

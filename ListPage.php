@@ -174,6 +174,8 @@ if ($is_logged_in && isset($user['id'])) {
             </div>
         <?php endif; ?>
     </div>
+
+    <?php require __DIR__ . '/i18n/ui.php'; ?>
 </body>
 
 </html>

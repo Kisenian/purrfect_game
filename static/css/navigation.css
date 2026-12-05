@@ -13,7 +13,7 @@
     width: 60px;
     transition: width 0.3s ease;
     backdrop-filter: blur(10px);
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--nav-bg);
     z-index: 1000;
     overflow: hidden;
     /* Обрезает всё, что вылезает за 60px */
@@ -92,9 +92,8 @@ li span {
 }
 
 li:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    /* Чуть мягче, чем #3A3C3B */
-    color: #FBEDE0;
+    background-color: var(--nav-hover);
+    color: var(--fill-color);
 }
 
 li:hover span {

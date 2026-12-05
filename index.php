@@ -5,10 +5,10 @@ require_once __DIR__ . '/api/session_handler.php';
 require_once __DIR__ . '/api/auth.php';
 
 $is_logged_in = isLoggedIn();
-$user = getCurrentUser(); // Добавили, чтобы избежать ошибки в getAvatarUrl
+$user = getCurrentUser(); // Получаем данные пользователя для отображения аватарки
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= $lang ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -49,83 +49,28 @@ $user = getCurrentUser(); // Добавили, чтобы избежать ош�
         </div>
     </nav>
 
-    <div class="lang-switcher">
-        <button class="lang-btn" id="langBtn">
-            <span class="lang-text">EN</span>
-        </button>
-        <button id="themeToggle" class="theme-btn">?</button>
-    </div>
-
     <div class="lucky-page">
         <div class="wish-me-luck">
-            <h1 class="lucky-title"><?= t('lucky.title') ?? 'Ищешь замуррчательную игру?' ?></h1>
+            <h1 class="lucky-title"><?= t('lucky.title') ?></h1>
 
             <p class="lucky-subtitle">
-                <?= t('lucky.subtitle') ?? 'Нажми на кнопку, и мы подберём для тебя идеальный геймплей на основе твоих предпочтений.' ?>
+                <?= t('lucky.subtitle') ?>
             </p>
             <button class="luck" id="luckBtn">
-                <?= t('button.luck') ?? 'Мне повезёт!' ?>
+                <?= t('button.luck') ?>
             </button>
         </div>
     </div>
 
+    <?php require __DIR__ . '/i18n/ui.php'; ?>
+
     <script>
-        function getCookie(name) {
-            const value = `; ${document.cookie}`;
-            const parts = value.split(`; ${name}=`);
-            if (parts.length === 2) return parts.pop().split(';').shift();
-            return null;
-        }
-
-        const languages = ['en', 'ru', 'ja'];
-        const currentLang = getCookie('lang') || 'ru';
-        let currentIndex = languages.indexOf(currentLang);
-        if (currentIndex === -1) currentIndex = 0;
-
-        const langBtn = document.getElementById('langBtn');
-        const langText = langBtn.querySelector('.lang-text');
-        langText.textContent = currentLang.toUpperCase();
-
-        langBtn.addEventListener('click', function () {
-            currentIndex = (currentIndex + 1) % languages.length;
-            const nextLang = languages[currentIndex];
-
-            langText.classList.add('exit');
-            setTimeout(() => {
-                langText.textContent = nextLang.toUpperCase();
-                langText.classList.remove('exit');
-                langText.classList.add('enter');
-                void langText.offsetWidth;
-                langText.classList.remove('enter');
-
-                document.cookie = `lang=${nextLang};path=/;max-age=${60 * 60 * 24 * 30};SameSite=Lax`;
-                setTimeout(() => window.location.reload(), 100);
-            }, 400);
-        });
-
-        const savedTheme = getCookie('theme');
-        if (savedTheme === 'light') {
-            document.body.classList.add('light-theme');
-            document.getElementById('themeToggle').textContent = '!';
-        }
-
-        document.getElementById('themeToggle').addEventListener('click', function () {
-            document.body.classList.toggle('light-theme');
-            if (document.body.classList.contains('light-theme')) {
-                this.textContent = '!';
-                document.cookie = "theme=light;path=/;max-age=" + (60 * 60 * 24 * 30);
-            } else {
-                this.textContent = '?';
-                document.cookie = "theme=dark;path=/;max-age=" + (60 * 60 * 24 * 30);
-            }
-        });
-
         document.getElementById('luckBtn').addEventListener('click', async function () {
             const btn = this;
             const originalText = btn.textContent;
 
             btn.disabled = true;
-            btn.textContent = 'Ищем идеальную игру...';
+            btn.textContent = <?= json_encode(t('lucky.loading')) ?>;
 
             try {
                 const response = await fetch('recommend.php');
@@ -149,7 +94,7 @@ $user = getCurrentUser(); // Добавили, чтобы избежать ош�
 
             } catch (error) {
                 console.error('Ошибка:', error);
-                alert('Не удалось получить рекомендацию. Попробуйте позже.');
+                alert(<?= json_encode(t('lucky.request_error')) ?>);
                 btn.textContent = originalText;
                 btn.disabled = false;
             }

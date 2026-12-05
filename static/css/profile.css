@@ -12,9 +12,9 @@
 .profile-card {
     position: relative;
     /* Для позиционирования кнопки выхода */
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 40px;
     text-align: center;
@@ -31,8 +31,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
     transition: all 0.3s ease;
 }
@@ -56,7 +56,7 @@
     /* Убирает фильтр при наведении */
 }
 
-/* Аватарка — ИДЕАЛЬНО КРУГЛАЯ */
+/* Аватарка */
 .profile-avatar-wrapper {
     margin-bottom: 24px;
     display: flex;
@@ -66,9 +66,7 @@
 .profile-avatar {
     width: 120px;
     height: 120px;
-    /* ВАЖНО: одинаковые width и height */
     border-radius: 50%;
-    /* Это делает её круглой */
     object-fit: cover;
     border: 3px solid var(--accent);
     box-shadow: 0 4px 20px rgba(208, 50, 49, 0.3);
@@ -80,13 +78,29 @@
     margin-bottom: 24px;
 }
 
+/* Кнопка редактирования профиля */
+.edit-profile-btn {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 12px;
+    color: var(--fill-color);
+    opacity: 0.7;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.edit-profile-btn:hover {
+    opacity: 1;
+    color: var(--accent);
+}
+
+/* Статистика */
 .profile-stats {
     display: flex;
     justify-content: center;
     gap: 60px;
     margin-top: 32px;
     padding-top: 32px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--border);
 }
 
 .stat-item {
@@ -102,7 +116,7 @@
 
 .stat-label {
     font-size: 14px;
-    color: #aaa;
+    color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -118,93 +132,17 @@
     margin-bottom: 30px;
 }
 
-.rated-games-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 24px;
-}
-
-.rated-game-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--fill-color);
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.rated-game-card:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* Игры с оценкой 10 имеют красную тень */
-.rated-game-card.perfect-score {
-    box-shadow: 0 4px 20px rgba(208, 50, 49, 0.4);
-    border-color: var(--accent);
-}
-
-.rated-game-card.perfect-score:hover {
-    box-shadow: 0 6px 28px rgba(208, 50, 49, 0.6);
-}
-
-.rated-game-image {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-}
-
-.rated-game-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.score-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.perfect-score .score-badge {
-    background: var(--accent);
-}
-
-.rated-game-info {
-    padding: 16px;
-}
-
-.rated-game-title {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.rated-game-meta {
-    font-size: 14px;
-    color: #aaa;
-}
-
 /* Заглушка, если нет оценённых игр */
 .no-rated-games {
     text-align: center;
     padding: 60px 20px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface);
     border-radius: 16px;
     margin-top: 40px;
 }
 
 .no-rated-games p {
-    color: #aaa;
+    color: var(--muted);
     font-size: 18px;
     margin-bottom: 24px;
 }
@@ -226,9 +164,9 @@
 
 /* Страница загрузки аватарки */
 .upload-card {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 40px;
     text-align: center;
@@ -260,7 +198,7 @@
 
 .upload-hint {
     font-size: 13px;
-    color: #aaa;
+    color: var(--muted);
     margin: 12px 0;
 }
 
@@ -288,7 +226,7 @@
 .back-link {
     display: inline-block;
     margin-top: 20px;
-    color: #aaa;
+    color: var(--muted);
     text-decoration: none;
     transition: color 0.3s ease;
 }

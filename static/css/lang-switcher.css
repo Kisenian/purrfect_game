@@ -5,6 +5,7 @@
     z-index: 1000;
     display: flex;
     gap: 12px;
+    align-items: center;
 }
 
 .lang-btn {
@@ -12,7 +13,7 @@
     height: 40px;
     border: 2px solid var(--fill-color);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--surface-strong);
     backdrop-filter: blur(10px);
     cursor: pointer;
     overflow: hidden;
@@ -21,7 +22,7 @@
 }
 
 .lang-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--nav-hover);
 }
 
 .lang-text {
@@ -43,14 +44,47 @@
     transition: none;
 }
 
+/* Круглая кнопка переключателя темы */
 .theme-btn {
-    background: none;
+    background: var(--surface-strong);
     border: 2px solid var(--fill-color);
     color: var(--fill-color);
     border-radius: 50%;
     width: 40px;
     height: 40px;
     cursor: pointer;
-    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background: var(--nav-hover);
+    transform: scale(1.1);
+}
+
+/* Иконки темы: в тёмной теме показываем солнце, в светлой — луну */
+.theme-icon {
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.theme-icon-sun {
+    opacity: 1;
+}
+
+.theme-icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0);
+}
+
+.theme-btn.active .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0);
+}
+
+.theme-btn.active .theme-icon-moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
 }

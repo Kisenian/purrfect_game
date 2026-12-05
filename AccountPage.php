@@ -24,22 +24,22 @@ $stmt->execute();
 $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= $lang ?>">
 
 <head>
     <meta charset="utf-8">
-    <title>Профиль - <?= htmlspecialchars($user['username']) ?></title>
+    <title><?= t('account.title') ?> - <?= htmlspecialchars($user['username']) ?></title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar">Мяу</div>
+            <div class="search-bar"><?= t('nav.meow') ?></div>
             <ul>
-                <li><a href="index.php"><span>Во что поиграть?</span></a></li>
-                <li><a href="ListPage.php"><span>Список игр</span></a></li>
-                <li><a href="ContactPage.html"><span>Контакты</span></a></li>
+                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
         <div class="nav-bottom">
@@ -48,28 +48,26 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                     <img height="40" width="40" src="<?= $avatarUrl ?>" alt="avatar">
                 </a>
             </div>
-            <div><a href="RulesPage.html">README</a></div>
         </div>
     </nav>
 
     <div class="profile-page-container">
         <div class="profile-card">
-            <!-- Кнопка выхода в правом верхнем углу -->
-            <a href="logout.php" class="logout-btn" title="Выйти">
-                <img src="/images/interface/exit.png" alt="Выйти" class="logout-icon">
+            <!-- Кнопка выхода -->
+            <a href="logout.php" class="logout-btn" title="<?= t('account.logout') ?>">
+                <img src="/images/interface/exit.png" alt="<?= t('account.logout') ?>" class="logout-icon">
             </a>
 
-            <!-- Аватарка (теперь динамическая!) -->
+            <!-- Аватарка -->
             <div class="profile-avatar-wrapper">
                 <img src="<?= $avatarUrl ?>" alt="avatar" class="profile-avatar">
             </div>
 
             <!-- Имя пользователя с кнопкой редактирования -->
-            <!-- Имя пользователя с кнопкой редактирования -->
             <h1 class="profile-username">
                 <?= htmlspecialchars($user['display_name']) ?>
-                <a href="EditProfile.php" class="edit-profile-btn" title="Редактировать профиль">
-                    <!-- SVG иконка карандаша -->
+                <a href="EditProfile.php" class="edit-profile-btn" title="<?= t('account.edit_profile') ?>">
+                    <!-- Иконка карандаша -->
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -82,11 +80,11 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             <div class="profile-stats">
                 <div class="stat-item">
                     <div class="stat-value"><?= count($rated_games) ?></div>
-                    <div class="stat-label">Оценённых игр</div>
+                    <div class="stat-label"><?= t('account.rated_games') ?></div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value"><?= count(array_filter($rated_games, fn($g) => $g['is_favorite'])) ?></div>
-                    <div class="stat-label">Избранных</div>
+                    <div class="stat-label"><?= t('account.favorites') ?></div>
                 </div>
             </div>
         </div>
@@ -94,7 +92,7 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         <!-- Оценённые игры -->
         <?php if (!empty($rated_games)): ?>
             <div class="rated-games-section">
-                <h2 class="rated-games-title">Оценённые игры</h2>
+                <h2 class="rated-games-title"><?= t('account.rated_games_title') ?></h2>
                 <div class="rated-games-grid">
                     <?php foreach ($rated_games as $game): ?>
                         <?php
@@ -119,11 +117,13 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             </div>
         <?php else: ?>
             <div class="no-rated-games">
-                <p>Вы ещё не оценили ни одной игры</p>
-                <a href="ListPage.php" class="explore-btn">Перейти к списку игр</a>
+                <p><?= t('account.no_rated_games') ?></p>
+                <a href="ListPage.php" class="explore-btn"><?= t('account.explore_games') ?></a>
             </div>
         <?php endif; ?>
     </div>
+
+    <?php require __DIR__ . '/i18n/ui.php'; ?>
 </body>
 
 </html>

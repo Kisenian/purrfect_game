@@ -381,6 +381,8 @@ while ($row = $result->fetch_assoc()) {
             });
         }
     </script>
+
+    <?php require __DIR__ . '/i18n/ui.php'; ?>
 </body>
 
 </html>
