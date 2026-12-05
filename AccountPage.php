@@ -1,0 +1,129 @@
+<?php
+require_once __DIR__ . '/i18n/i18n.php';
+require_once __DIR__ . '/api/dp.php';
+require_once __DIR__ . '/api/session_handler.php';
+require_once __DIR__ . '/api/auth.php';
+
+$is_logged_in = isLoggedIn();
+requireLogin();
+$user = getCurrentUser();
+
+// Формируем правильный путь к аватарке
+$avatarUrl = !empty($user['avatar']) ? '/uploads/avatars/' . htmlspecialchars($user['avatar']) : '/images/interface/default-avatar.png';
+
+// Получаем оценённые игры пользователя
+$stmt = $conn->prepare("
+    SELECT g.*, r.score, r.is_favorite
+    FROM ratings r
+    JOIN games g ON r.game_id = g.id
+    WHERE r.user_id = ?
+    ORDER BY r.created_at DESC
+");
+$stmt->bind_param("i", $user['id']);
+$stmt->execute();
+$rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <title>Профиль - <?= htmlspecialchars($user['username']) ?></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navigation-bar">
+        <div class="nav-top">
+            <div class="search-bar">Мяу</div>
+            <ul>
+                <li><a href="index.php"><span>Во что поиграть?</span></a></li>
+                <li><a href="ListPage.php"><span>Список игр</span></a></li>
+                <li><a href="ContactPage.html"><span>Контакты</span></a></li>
+            </ul>
+        </div>
+        <div class="nav-bottom">
+            <div class="user-avatar">
+                <a href="AccountPage.php">
+                    <img height="40" width="40" src="<?= $avatarUrl ?>" alt="avatar">
+                </a>
+            </div>
+            <div><a href="RulesPage.html">README</a></div>
+        </div>
+    </nav>
+
+    <div class="profile-page-container">
+        <div class="profile-card">
+            <!-- Кнопка выхода в правом верхнем углу -->
+            <a href="logout.php" class="logout-btn" title="Выйти">
+                <img src="/images/interface/exit.png" alt="Выйти" class="logout-icon">
+            </a>
+
+            <!-- Аватарка (теперь динамическая!) -->
+            <div class="profile-avatar-wrapper">
+                <img src="<?= $avatarUrl ?>" alt="avatar" class="profile-avatar">
+            </div>
+
+            <!-- Имя пользователя с кнопкой редактирования -->
+            <!-- Имя пользователя с кнопкой редактирования -->
+            <h1 class="profile-username">
+                <?= htmlspecialchars($user['display_name']) ?>
+                <a href="EditProfile.php" class="edit-profile-btn" title="Редактировать профиль">
+                    <!-- SVG иконка карандаша -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                </a>
+            </h1>
+
+            <!-- Статистика -->
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value"><?= count($rated_games) ?></div>
+                    <div class="stat-label">Оценённых игр</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value"><?= count(array_filter($rated_games, fn($g) => $g['is_favorite'])) ?></div>
+                    <div class="stat-label">Избранных</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Оценённые игры -->
+        <?php if (!empty($rated_games)): ?>
+            <div class="rated-games-section">
+                <h2 class="rated-games-title">Оценённые игры</h2>
+                <div class="rated-games-grid">
+                    <?php foreach ($rated_games as $game): ?>
+                        <?php
+                        $gameImage = !empty($game['image']) ? '/images/games/' . htmlspecialchars($game['image']) : '/Picture1.jpg';
+                        $isPerfect = $game['score'] == 10;
+                        ?>
+                        <a href="GamePage.php?id=<?= $game['id'] ?>"
+                            class="rated-game-card <?= $isPerfect ? 'perfect-score' : '' ?>">
+                            <div class="rated-game-image">
+                                <img src="<?= $gameImage ?>" alt="<?= htmlspecialchars($game['title']) ?>">
+                                <div class="score-badge"><?= $game['score'] ?>/10</div>
+                            </div>
+                            <div class="rated-game-info">
+                                <div class="rated-game-title"><?= htmlspecialchars($game['title']) ?></div>
+                                <div class="rated-game-meta">
+                                    <?= htmlspecialchars($game['genre']) ?> · <?= htmlspecialchars($game['release_year']) ?>
+                                </div>
+                            </div>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php else: ?>
+            <div class="no-rated-games">
+                <p>Вы ещё не оценили ни одной игры</p>
+                <a href="ListPage.php" class="explore-btn">Перейти к списку игр</a>
+            </div>
+        <?php endif; ?>
+    </div>
+</body>
+
+</html>

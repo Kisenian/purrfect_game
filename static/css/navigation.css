@@ -1,0 +1,139 @@
+/* ============================================
+   НАВИГАЦИОННАЯ ПАНЕЛЬ
+   ============================================ */
+.navigation-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 60px;
+    transition: width 0.3s ease;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    overflow: hidden;
+    /* Обрезает всё, что вылезает за 60px */
+}
+
+.navigation-bar:hover {
+    width: 250px;
+}
+
+/* Верхняя часть навбара */
+.nav-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* Используем фиксированный padding вместо %, чтобы не было скачка при изменении ширины */
+    padding-top: 24px;
+}
+
+/* Контейнер логотипа */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Центрируем, когда навбар узкий (60px) */
+    width: 100%;
+    margin-bottom: 24px;
+    /* Аккуратный отступ до списка меню */
+    overflow: hidden;
+}
+
+/* Сама картинка логотипа */
+.nav-logo img {
+    max-width: 45px;
+    /* Подбери это значение под реальный размер твоего лого */
+    height: auto;
+    /* Сохраняет пропорции, убираем конфликт height: 15px */
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Показываем логотип при наведении на навбар */
+.navigation-bar:hover .nav-logo img {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Список меню */
+ul {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    list-style: none;
+}
+
+li {
+    opacity: 0;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    /* Запрещаем перенос текста */
+}
+
+li span {
+    display: inline-block;
+    transform: translateX(-10px);
+    transition: transform 0.3s ease;
+}
+
+.navigation-bar:hover li {
+    opacity: 1;
+}
+
+li:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    /* Чуть мягче, чем #3A3C3B */
+    color: #FBEDE0;
+}
+
+li:hover span {
+    transform: translateX(0);
+}
+
+/* Нижняя часть навбара */
+.nav-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 24px;
+    /* Фиксированный отступ снизу */
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.user-avatar img:hover {
+    transform: scale(1.1);
+}
+
+.nav-bottom a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+}
+
+.navigation-bar:hover .nav-bottom a {
+    opacity: 1;
+    transform: translateX(0);
+}

@@ -1,0 +1,56 @@
+.lang-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 12px;
+}
+
+.lang-btn {
+    width: 60px;
+    height: 40px;
+    border: 2px solid var(--fill-color);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.lang-text {
+    display: block;
+    color: var(--fill-color);
+    font-weight: 600;
+    font-size: 16px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.lang-text.exit {
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+.lang-text.enter {
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: none;
+}
+
+.theme-btn {
+    background: none;
+    border: 2px solid var(--fill-color);
+    color: var(--fill-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}

@@ -1,0 +1,298 @@
+/* ============================================
+   СТРАНИЦА ПРОФИЛЯ
+   ============================================ */
+
+.profile-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 40px 80px;
+}
+
+/* Карточка профиля */
+.profile-card {
+    position: relative;
+    /* Для позиционирования кнопки выхода */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Кнопка выхода */
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.1);
+}
+
+.logout-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+    /* Делает иконку белой */
+    transition: filter 0.3s ease;
+}
+
+.logout-btn:hover .logout-icon {
+    filter: brightness(1);
+    /* Убирает фильтр при наведении */
+}
+
+/* Аватарка — ИДЕАЛЬНО КРУГЛАЯ */
+.profile-avatar-wrapper {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    /* ВАЖНО: одинаковые width и height */
+    border-radius: 50%;
+    /* Это делает её круглой */
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    box-shadow: 0 4px 20px rgba(208, 50, 49, 0.3);
+}
+
+.profile-username {
+    font-size: 32px;
+    color: var(--fill-color);
+    margin-bottom: 24px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Секция оценённых игр */
+.rated-games-section {
+    margin-top: 40px;
+}
+
+.rated-games-title {
+    font-size: 28px;
+    color: var(--fill-color);
+    margin-bottom: 30px;
+}
+
+.rated-games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.rated-game-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--fill-color);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.rated-game-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Игры с оценкой 10 имеют красную тень */
+.rated-game-card.perfect-score {
+    box-shadow: 0 4px 20px rgba(208, 50, 49, 0.4);
+    border-color: var(--accent);
+}
+
+.rated-game-card.perfect-score:hover {
+    box-shadow: 0 6px 28px rgba(208, 50, 49, 0.6);
+}
+
+.rated-game-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.rated-game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.score-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.perfect-score .score-badge {
+    background: var(--accent);
+}
+
+.rated-game-info {
+    padding: 16px;
+}
+
+.rated-game-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.rated-game-meta {
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Заглушка, если нет оценённых игр */
+.no-rated-games {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    margin-top: 40px;
+}
+
+.no-rated-games p {
+    color: #aaa;
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: #ff4d4d;
+    transform: translateY(-2px);
+}
+
+/* Страница загрузки аватарки */
+.upload-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    color: var(--fill-color);
+}
+
+.upload-card h2 {
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.avatar-preview {
+    margin: 24px auto;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent);
+    box-shadow: 0 4px 20px rgba(208, 50, 49, 0.3);
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-hint {
+    font-size: 13px;
+    color: #aaa;
+    margin: 12px 0;
+}
+
+.upload-message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.upload-message.error {
+    background: rgba(208, 50, 49, 0.2);
+    color: #ff6b6b;
+}
+
+.upload-message.success {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+}
+
+#avatarInput {
+    margin: 16px 0;
+    color: var(--fill-color);
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--fill-color);
+}
