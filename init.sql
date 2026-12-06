@@ -38,11 +38,6 @@ CREATE TABLE sessions (
     INDEX (last_accessed)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-CREATE TABLE user_files (
-    id INT AUTO_INCREMENT PRIMARY KEY, 
-    user_id INT, 
-    filename VARCHAR(255));
-
 INSERT INTO users (email, username, display_name, password_hash, avatar) VALUES
     ('gamer@example.com', 'gamer_pro3000', 'Gamer Pro', '$2y$12$V/R3Xcq8EfiDcM0SAUZ7/uCNd93/31JvkQhMYFmxfXVhEsq6q80nm', NULL),
     ('casual@example.com', 'casual_player', 'Casual', '$2y$12$V/R3Xcq8EfiDcM0SAUZ7/uCNd93/31JvkQhMYFmxfXVhEsq6q80nm', NULL);

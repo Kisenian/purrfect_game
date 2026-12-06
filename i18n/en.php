@@ -112,11 +112,6 @@ return [
         'save_error' => 'Failed to save file',
         'format_hint' => 'PNG, JPG, WEBP or GIF, up to 2 MB',
     ],
-    'files' => [
-        'title' => 'My files',
-        'my_pdfs' => 'My uploaded PDFs',
-        'upload_more' => 'Upload more',
-    ],
     'contacts' => [
         'about_title' => 'About the project',
         'about_text' => 'This is a student project - a game recommendation service. Users rate games, and the service builds suggestions based on their preferences.',

@@ -112,11 +112,6 @@ return [
         'save_error' => 'ファイルを保存できませんでした',
         'format_hint' => 'PNG、JPG、WEBP、GIF、最大2MB',
     ],
-    'files' => [
-        'title' => 'マイファイル',
-        'my_pdfs' => 'アップロードしたPDF',
-        'upload_more' => 'さらにアップロード',
-    ],
     'contacts' => [
         'about_title' => 'プロジェクトについて',
         'about_text' => 'これはゲーム推薦サービスの学生プロジェクトです。ユーザーがゲームを評価し、その好みに基づいて提案が作成されます。',
