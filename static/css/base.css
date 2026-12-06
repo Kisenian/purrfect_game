@@ -20,14 +20,15 @@ body.light-theme {
     --fill-color: #3A3C3B;
     --accent: #D03231;
 
-    --surface: rgba(0, 0, 0, 0.06);
-    --surface-strong: rgba(0, 0, 0, 0.1);
-    --surface-input: rgba(0, 0, 0, 0.08);
-    --border: rgba(0, 0, 0, 0.15);
+    /* Поверхности темнее фона — зеркалят светлые участки тёмной темы */
+    --surface: rgba(58, 60, 59, 0.07);
+    --surface-strong: rgba(58, 60, 59, 0.13);
+    --surface-input: rgba(0, 0, 0, 0.1);
+    --border: rgba(0, 0, 0, 0.2);
     --muted: #6b6b6b;
-    /* Тёмно-бежевая подложка навигации для контраста с фоном */
-    --nav-bg: rgba(90, 60, 40, 0.25);
-    --nav-hover: rgba(90, 60, 40, 0.35);
+    /* Навигация темнее обычного фона, чтобы была заметна сбоку */
+    --nav-bg: rgba(58, 60, 59, 0.22);
+    --nav-hover: rgba(58, 60, 59, 0.35);
 }
 
 body {

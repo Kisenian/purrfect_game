@@ -53,9 +53,11 @@
     width: 40px;
     height: 40px;
     cursor: pointer;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     transition: all 0.3s ease;
 }
 
@@ -64,27 +66,31 @@
     transform: scale(1.1);
 }
 
-/* Иконки темы: в тёмной теме показываем солнце, в светлой — луну */
+/* Иконки темы: анимируются как переключатель языка.
+   В тёмной теме показываем солнце, при переключении на светлую — луну. */
 .theme-icon {
     position: absolute;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    inset: 0;
+    margin: auto;
+    transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
 .theme-icon-sun {
+    transform: translateY(0);
     opacity: 1;
 }
 
 .theme-icon-moon {
+    transform: translateY(100%);
     opacity: 0;
-    transform: rotate(-90deg) scale(0);
 }
 
 .theme-btn.active .theme-icon-sun {
+    transform: translateY(-100%);
     opacity: 0;
-    transform: rotate(90deg) scale(0);
 }
 
 .theme-btn.active .theme-icon-moon {
+    transform: translateY(0);
     opacity: 1;
-    transform: rotate(0) scale(1);
 }
