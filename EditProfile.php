@@ -94,18 +94,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="utf-8">
     <title><?= t('profile.title') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar"><?= t('nav.meow') ?></div>
+            <div class="nav-logo">
+                <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
+            </div>
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
-            </ul>
+                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
+            	</ul>
         </div>
         <div class="nav-bottom">
             <div class="user-avatar">
@@ -129,13 +134,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div>
                     <label style="color: #aaa; font-size: 14px;"><?= t('profile.display_name') ?></label>
                     <input type="text" name="display_name" value="<?= htmlspecialchars($user['display_name'] ?: $user['username']) ?>" required
-                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; box-sizing: border-box;">
+                        style="width: 100%; box-sizing: border-box;">
                 </div>
 
                 <div>
                     <label style="color: #aaa; font-size: 14px;"><?= t('profile.username') ?></label>
                     <input type="text" name="username" value="<?= htmlspecialchars($user['username']) ?>" required
-                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; box-sizing: border-box;">
+                        style="width: 100%; box-sizing: border-box;">
                 </div>
 
                 <div>

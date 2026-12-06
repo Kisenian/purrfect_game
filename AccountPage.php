@@ -24,50 +24,63 @@ $stmt->execute();
 $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="<?= $lang ?>">
+<html lang="ru">
 
 <head>
     <meta charset="utf-8">
-    <title><?= t('account.title') ?> - <?= htmlspecialchars($user['username']) ?></title>
+    <title>Профиль - <?= htmlspecialchars($user['username']) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar"><?= t('nav.meow') ?></div>
+            <div class="nav-logo">
+                <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
+            </div>
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
+
         <div class="nav-bottom">
             <div class="user-avatar">
-                <a href="AccountPage.php">
-                    <img height="40" width="40" src="<?= $avatarUrl ?>" alt="avatar">
-                </a>
+                <?php if ($is_logged_in): ?>
+                    <a href="AccountPage.php">
+                        <img height="40" width="40"
+                            src="<?= !empty($user['avatar']) ? '/uploads/avatars/' . htmlspecialchars($user['avatar']) : '/images/interface/default-avatar.png' ?>"
+                            alt="avatar">
+                    </a>
+                <?php else: ?>
+                    <a href="LoginPage.php">
+                        <img height="40" width="40" src="/images/interface/default-avatar.png" alt="login">
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </nav>
 
     <div class="profile-page-container">
         <div class="profile-card">
-            <!-- Кнопка выхода -->
-            <a href="logout.php" class="logout-btn" title="<?= t('account.logout') ?>">
-                <img src="/images/interface/exit.png" alt="<?= t('account.logout') ?>" class="logout-icon">
+            <a href="logout.php" class="logout-btn" title="Выйти">
+                <img src="/images/interface/exit.png" alt="Выйти" class="logout-icon">
             </a>
 
-            <!-- Аватарка -->
             <div class="profile-avatar-wrapper">
                 <img src="<?= $avatarUrl ?>" alt="avatar" class="profile-avatar">
             </div>
 
             <!-- Имя пользователя с кнопкой редактирования -->
+            <!-- Имя пользователя с кнопкой редактирования -->
             <h1 class="profile-username">
                 <?= htmlspecialchars($user['display_name']) ?>
-                <a href="EditProfile.php" class="edit-profile-btn" title="<?= t('account.edit_profile') ?>">
-                    <!-- Иконка карандаша -->
+                <a href="EditProfile.php" class="edit-profile-btn" title="Редактировать профиль">
+                    <!-- SVG иконка карандаша -->
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -80,11 +93,11 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             <div class="profile-stats">
                 <div class="stat-item">
                     <div class="stat-value"><?= count($rated_games) ?></div>
-                    <div class="stat-label"><?= t('account.rated_games') ?></div>
+                    <div class="stat-label">Оценённых игр</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value"><?= count(array_filter($rated_games, fn($g) => $g['is_favorite'])) ?></div>
-                    <div class="stat-label"><?= t('account.favorites') ?></div>
+                    <div class="stat-label">Избранных</div>
                 </div>
             </div>
         </div>
@@ -92,7 +105,7 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         <!-- Оценённые игры -->
         <?php if (!empty($rated_games)): ?>
             <div class="rated-games-section">
-                <h2 class="rated-games-title"><?= t('account.rated_games_title') ?></h2>
+                <h2 class="rated-games-title">Оценённые игры</h2>
                 <div class="rated-games-grid">
                     <?php foreach ($rated_games as $game): ?>
                         <?php
@@ -117,8 +130,8 @@ $rated_games = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             </div>
         <?php else: ?>
             <div class="no-rated-games">
-                <p><?= t('account.no_rated_games') ?></p>
-                <a href="ListPage.php" class="explore-btn"><?= t('account.explore_games') ?></a>
+                <p>Вы ещё не оценили ни одной игры</p>
+                <a href="ListPage.php" class="explore-btn">Перейти к списку игр</a>
             </div>
         <?php endif; ?>
     </div>

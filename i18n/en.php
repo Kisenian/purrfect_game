@@ -17,7 +17,6 @@ return [
         'profile' => 'Profile',
         'logout' => 'Log out',
         'login' => 'Log in',
-        'meow' => 'Meow',
     ],
     'theme' => [
         'toggle' => 'Toggle theme',
@@ -117,5 +116,17 @@ return [
         'title' => 'My files',
         'my_pdfs' => 'My uploaded PDFs',
         'upload_more' => 'Upload more',
+    ],
+    'contacts' => [
+        'about_title' => 'About the project',
+        'about_text' => 'This is a student project - a game recommendation service. Users rate games, and the service builds suggestions based on their preferences.',
+        'how_title' => 'How the service works',
+        'how_item1' => 'Create an account and sign in.',
+        'how_item2' => 'Open the catalog and filter games by title, year and genre.',
+        'how_item3' => 'Rate a game from 1 to 10 to record your preferences.',
+        'how_item4' => 'The system uses your ratings to suggest similar games on the game page and in your profile.',
+        'how_item5' => 'Use the "I\'m feeling lucky" button on the home page to get a random recommendation.',
+        'contact_title' => 'Contacts',
+        'repo' => 'Repository',
     ],
 ];

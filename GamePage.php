@@ -16,7 +16,7 @@ $result = $stmt->get_result();
 $game = $result->fetch_assoc();
 
 if (!$game) {
-    die("<h1 style='color: white; text-align: center; margin-top: 50px;'>" . t('game.not_found') . " <a href='ListPage.php' style='color: var(--fill-color);'>" . t('game.back_to_list') . "</a></h1>");
+    die("<h1 style='color: var(--fill-color); text-align: center; margin-top: 50px;'>" . t('game.not_found') . " <a href='ListPage.php' style='color: var(--accent);'>" . t('game.back_to_list') . "</a></h1>");
 }
 
 $current_score = 0;
@@ -62,6 +62,9 @@ while ($row = $result->fetch_assoc()) {
 <head>
     <meta charset="utf-8">
     <title><?= htmlspecialchars($game['title']) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -74,7 +77,7 @@ while ($row = $result->fetch_assoc()) {
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
 

@@ -47,6 +47,9 @@ $success = isset($_GET['registered']) ? t('auth.register_success') : '';
 <head>
     <meta charset="UTF-8">
     <title><?= t('auth.login_title') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -70,11 +73,9 @@ $success = isset($_GET['registered']) ? t('auth.register_success') : '';
         <?php endif; ?>
 
         <form method="POST" style="display: flex; flex-direction: column; gap: 16px;">
-            <input type="text" name="login" placeholder="<?= t('auth.login_or_email') ?>" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; outline: none;">
+            <input type="text" name="login" placeholder="<?= t('auth.login_or_email') ?>" required>
 
-            <input type="password" name="password" placeholder="<?= t('auth.password') ?>" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; outline: none;">
+            <input type="password" name="password" placeholder="<?= t('auth.password') ?>" required>
 
             <button type="submit" class="luck" style="width: 100%; margin-top: 8px;"><?= t('auth.login_btn') ?></button>
         </form>

@@ -71,6 +71,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title><?= t('auth.register_title') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -78,7 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Упрощённый навбар для страниц авторизации -->
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar"><?= t('nav.meow') ?></div>
+            <div class="nav-logo">
+                <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
+            </div>
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
@@ -98,20 +103,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" style="display: flex; flex-direction: column; gap: 16px;">
-            <input type="email" name="email" placeholder="<?= t('register.email') ?>" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
-
-            <input type="text" name="username" placeholder="<?= t('register.username_placeholder') ?>" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
-
-            <input type="text" name="display_name" placeholder="<?= t('register.display_name_placeholder') ?>" required
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
-
-            <input type="password" name="password" placeholder="<?= t('register.password_placeholder') ?>" required minlength="6"
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
-
-            <input type="password" name="confirm_password" placeholder="<?= t('register.confirm_password') ?>" required minlength="6"
-                style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white;">
+            <input type="email" name="email" placeholder="<?= t('register.email') ?>" required>
+            <input type="text" name="username" placeholder="<?= t('register.username_placeholder') ?>" required>
+            <input type="text" name="display_name" placeholder="<?= t('register.display_name_placeholder') ?>" required>
+            <input type="password" name="password" placeholder="<?= t('register.password_placeholder') ?>" required minlength="6">
+            <input type="password" name="confirm_password" placeholder="<?= t('register.confirm_password') ?>" required minlength="6">
 
             <button type="submit" class="luck" style="width: 100%; margin-top: 8px;"><?= t('register.submit') ?></button>
         </form>

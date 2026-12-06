@@ -80,17 +80,22 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
 <head>
     <meta charset="utf-8">
     <title><?= t('upload.title') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <nav class="navigation-bar">
         <div class="nav-top">
-            <div class="search-bar"><?= t('nav.meow') ?></div>
+            <div class="nav-logo">
+                <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
+            </div>
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
         <div class="nav-bottom">

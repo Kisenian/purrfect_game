@@ -28,7 +28,7 @@ $user = getCurrentUser(); // Получаем данные пользовате�
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
 

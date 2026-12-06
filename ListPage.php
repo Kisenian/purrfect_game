@@ -71,6 +71,9 @@ if ($is_logged_in && isset($user['id'])) {
 <head>
     <meta charset="UTF-8">
     <title><?= t('catalog.title') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -83,7 +86,7 @@ if ($is_logged_in && isset($user['id'])) {
             <ul>
                 <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
                 <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.html"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
 
