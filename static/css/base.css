@@ -46,7 +46,7 @@ a:visited {
     text-decoration: none;
 }
 
-/* Текстовый блок на статичных информационных страницах */
+/* Текстовый блок на информационных страницах (параграфы и списки) */
 .just-text {
     color: var(--fill-color);
     font-size: 18px;
@@ -54,10 +54,18 @@ a:visited {
     margin-bottom: 32px;
 }
 
-.just-text li {
-    opacity: 1;
-    padding: 6px 0;
+/* Список на информационной странице: обычное оформление, без эффектов навигации */
+ul.just-text {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+ul.just-text li {
+    list-style: disc;
+    padding: 4px 0;
+    cursor: default;
     white-space: normal;
+    background: none;
 }
 
 .just-text a {

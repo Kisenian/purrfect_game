@@ -3,8 +3,9 @@
 function requireLogin()
 {
     if (!isset($_SESSION['is_logged_in']) || !$_SESSION['is_logged_in']) {
-        $current_url = $_SERVER['REQUEST_URI'];
-        header("Location: login.php?redirect=" . urlencode($current_url));
+        // Используем оригинальный путь (nginx передаёт его в X-Original-URI)
+        $current_url = $_SERVER['HTTP_X_ORIGINAL_URI'] ?? $_SERVER['REQUEST_URI'];
+        header("Location: /login?redirect=" . urlencode($current_url));
         exit();
     }
 }

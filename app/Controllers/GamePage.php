@@ -1,9 +1,9 @@
 <?php
-require_once __DIR__ . '/i18n/i18n.php';
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
-require_once __DIR__ . '/api/auth.php';
-require_once __DIR__ . '/api/recommendation.php';
+require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
+require_once __DIR__ . '/../Core/auth.php';
+require_once __DIR__ . '/../Models/Recommendation.php';
 
 $is_logged_in = isLoggedIn();
 $user = getCurrentUser();
@@ -16,7 +16,7 @@ $result = $stmt->get_result();
 $game = $result->fetch_assoc();
 
 if (!$game) {
-    die("<h1 style='color: var(--fill-color); text-align: center; margin-top: 50px;'>" . t('game.not_found') . " <a href='ListPage.php' style='color: var(--accent);'>" . t('game.back_to_list') . "</a></h1>");
+    die("<h1 style='color: var(--fill-color); text-align: center; margin-top: 50px;'>" . t('game.not_found') . " <a href='/catalog' style='color: var(--accent);'>" . t('game.back_to_list') . "</a></h1>");
 }
 
 $current_score = 0;
@@ -65,7 +65,7 @@ while ($row = $result->fetch_assoc()) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -75,22 +75,22 @@ while ($row = $result->fetch_assoc()) {
                 <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
             </div>
             <ul>
-                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
-                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="/"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="/catalog"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="/contacts"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
 
         <div class="nav-bottom">
             <div class="user-avatar">
                 <?php if ($is_logged_in): ?>
-                    <a href="AccountPage.php">
+                    <a href="/account">
                         <img height="40" width="40"
                             src="<?= !empty($user['avatar']) ? '/uploads/avatars/' . htmlspecialchars($user['avatar']) : '/images/interface/default-avatar.png' ?>"
                             alt="avatar">
                     </a>
                 <?php else: ?>
-                    <a href="LoginPage.php">
+                    <a href="/login">
                         <img height="40" width="40" src="/images/interface/default-avatar.png" alt="login">
                     </a>
                 <?php endif; ?>
@@ -160,7 +160,7 @@ while ($row = $result->fetch_assoc()) {
                         $simImage = !empty($sim['image']) ? '/images/games/' . htmlspecialchars($sim['image']) : '/Picture1.jpg';
                         $isPerfect = ($simScore == 10);
                         ?>
-                        <a href="GamePage.php?id=<?= $sim['id'] ?>"
+                        <a href="/game/<?= $sim['id'] ?>"
                             class="rated-game-card <?= $isPerfect ? 'perfect-score' : '' ?>">
                             <div class="rated-game-image">
                                 <img src="<?= $simImage ?>" alt="<?= htmlspecialchars($sim['title']) ?>">
@@ -190,7 +190,7 @@ while ($row = $result->fetch_assoc()) {
                         $recImage = !empty($rec['image']) ? '/images/games/' . htmlspecialchars($rec['image']) : '/Picture1.jpg';
                         $isPerfect = ($recScore == 10);
                         ?>
-                        <a href="GamePage.php?id=<?= $rec['id'] ?>"
+                        <a href="/game/<?= $rec['id'] ?>"
                             class="rated-game-card <?= $isPerfect ? 'perfect-score' : '' ?>">
                             <div class="rated-game-image">
                                 <img src="<?= $recImage ?>" alt="<?= htmlspecialchars($rec['title']) ?>">
@@ -261,7 +261,7 @@ while ($row = $result->fetch_assoc()) {
                     const formData = new FormData();
                     formData.append('game_id', gameId);
                     formData.append('score', score);
-                    const response = await fetch('/api/rating.php', { method: 'POST', body: formData, credentials: 'same-origin' });
+                    const response = await fetch('/api/rating', { method: 'POST', body: formData, credentials: 'same-origin' });
                     const data = await response.json();
                     if (data.success) {
                         if (data.score === 10) {
@@ -319,7 +319,7 @@ while ($row = $result->fetch_assoc()) {
                 const formData = new FormData();
                 formData.append('game_id', gameId);
                 formData.append('action', 'reset');
-                const response = await fetch('/api/rating.php', { method: 'POST', body: formData, credentials: 'same-origin' });
+                const response = await fetch('/api/rating', { method: 'POST', body: formData, credentials: 'same-origin' });
                 const data = await response.json();
                 if (data.success) {
                     setTimeout(() => location.reload(), 900);
@@ -385,7 +385,7 @@ while ($row = $result->fetch_assoc()) {
         }
     </script>
 
-    <?php require __DIR__ . '/i18n/ui.php'; ?>
+    <?php require __DIR__ . '/../../i18n/ui.php'; ?>
 </body>
 
 </html>

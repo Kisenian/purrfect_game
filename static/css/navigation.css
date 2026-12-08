@@ -62,15 +62,15 @@
     transform: translateX(0);
 }
 
-/* Список меню */
-ul {
+/* Список меню (стили только для навигации, чтобы не затрагивать обычные списки) */
+.navigation-bar ul {
     margin: 0;
     padding: 0;
     width: 100%;
     list-style: none;
 }
 
-li {
+.navigation-bar li {
     opacity: 0;
     transition: opacity 0.3s ease, background-color 0.3s ease;
     padding: 12px 20px;
@@ -81,7 +81,7 @@ li {
     /* Запрещаем перенос текста */
 }
 
-li span {
+.navigation-bar li span {
     display: inline-block;
     transform: translateX(-10px);
     transition: transform 0.3s ease;
@@ -91,12 +91,12 @@ li span {
     opacity: 1;
 }
 
-li:hover {
+.navigation-bar li:hover {
     background-color: var(--nav-hover);
     color: var(--fill-color);
 }
 
-li:hover span {
+.navigation-bar li:hover span {
     transform: translateX(0);
 }
 

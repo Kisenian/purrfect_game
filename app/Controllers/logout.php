@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
 
 $_SESSION = [];
 
@@ -19,5 +19,5 @@ if (ini_get("session.use_cookies")) {
 
 session_destroy();
 
-header("Location: index.php");
+header("Location: /");
 exit();

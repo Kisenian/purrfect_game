@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
-require_once __DIR__ . '/api/auth.php';
-require_once __DIR__ . '/api/recommendation.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
+require_once __DIR__ . '/../Core/auth.php';
+require_once __DIR__ . '/../Models/Recommendation.php';
 
 header('Content-Type: application/json; charset=utf-8');
 

@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/i18n/i18n.php';
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
-require_once __DIR__ . '/api/auth.php';
+require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
+require_once __DIR__ . '/../Core/auth.php';
 
 $is_logged_in = isLoggedIn();
 requireLogin();
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
         } else {
             // Формируем случайное имя файла
             $newName = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
-            $uploadDir = __DIR__ . '/uploads/avatars/';
+            $uploadDir = __DIR__ . '/../../uploads/avatars/';
 
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0755, true);
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['avatar'])) {
                 $_SESSION['avatar'] = $newName;
 
                 // Редирект на профиль
-                header('Location: AccountPage.php?updated=1');
+                header('Location: /account?updated=1');
                 exit();
             } else {
                 $message = t('upload.save_error');
@@ -83,7 +83,7 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -93,14 +93,14 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
                 <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
             </div>
             <ul>
-                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
-                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="/"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="/catalog"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="/contacts"><span><?= t('nav.contacts') ?></span></a></li>
             </ul>
         </div>
         <div class="nav-bottom">
             <div class="user-avatar">
-                <a href="AccountPage.php">
+                <a href="/account">
                     <img height="40" width="40" src="<?= htmlspecialchars($currentAvatar) ?>" alt="avatar">
                 </a>
             </div>
@@ -129,7 +129,7 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
                 <button type="submit" class="luck"><?= t('upload.upload_file') ?></button>
             </form>
 
-            <a href="AccountPage.php" class="back-link"><?= t('upload.back_to_profile') ?></a>
+            <a href="/account" class="back-link"><?= t('upload.back_to_profile') ?></a>
         </div>
     </div>
 
@@ -150,7 +150,7 @@ $currentAvatar = !empty($user['avatar']) ? '/uploads/avatars/' . $user['avatar']
         });
     </script>
 
-    <?php require __DIR__ . '/i18n/ui.php'; ?>
+    <?php require __DIR__ . '/../../i18n/ui.php'; ?>
 </body>
 
 </html>

@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/i18n/i18n.php';
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
-require_once __DIR__ . '/api/auth.php';
+require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
+require_once __DIR__ . '/../Core/auth.php';
 
 $error = '';
 
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['display_name'] = $u['display_name'] ?: $u['username'];
             $_SESSION['avatar'] = $u['avatar'];
 
-            $redirect = $_GET['redirect'] ?? 'index.php';
+            $redirect = $_GET['redirect'] ?? '/';
             header("Location: $redirect");
             exit();
         } else {
@@ -50,7 +50,7 @@ $success = isset($_GET['registered']) ? t('auth.register_success') : '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -81,12 +81,12 @@ $success = isset($_GET['registered']) ? t('auth.register_success') : '';
         </form>
 
         <p style="margin-top: 24px; color: #aaa; font-size: 14px;">
-            <?= t('auth.no_account') ?> <a href="RegistrationPage.php"
+            <?= t('auth.no_account') ?> <a href="/register"
                 style="color: var(--accent); text-decoration: none; font-weight: 600;"><?= t('auth.register_link') ?></a>
         </p>
     </div>
 
-    <?php require __DIR__ . '/i18n/ui.php'; ?>
+    <?php require __DIR__ . '/../../i18n/ui.php'; ?>
 </body>
 
 </html>

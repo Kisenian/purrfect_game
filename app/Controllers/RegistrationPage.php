@@ -1,12 +1,12 @@
 <?php
-require_once __DIR__ . '/i18n/i18n.php';
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
-require_once __DIR__ . '/api/auth.php';
+require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
+require_once __DIR__ . '/../Core/auth.php';
 
 // Если пользователь уже вошёл, перенаправляем его в профиль
 if (isLoggedIn()) {
-    header("Location: AccountPage.php");
+    header("Location: /account");
     exit();
 }
 
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($stmt->execute()) {
                 // Успешная регистрация -> перенаправляем на страницу входа
-                header("Location: LoginPage.php?registered=1");
+                header("Location: /login?registered=1");
                 exit();
             } else {
                 $error = t('register.registration_error');
@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -85,8 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
             </div>
             <ul>
-                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
-                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="/"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="/catalog"><span><?= t('nav.list') ?></span></a></li>
             </ul>
         </div>
     </nav>
@@ -113,12 +113,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <p style="margin-top: 24px; color: #aaa; font-size: 14px;">
-            <?= t('auth.have_account') ?> <a href="LoginPage.php"
+            <?= t('auth.have_account') ?> <a href="/login"
                 style="color: var(--accent); text-decoration: none; font-weight: 600;"><?= t('auth.login_link') ?></a>
         </p>
     </div>
 
-    <?php require __DIR__ . '/i18n/ui.php'; ?>
+    <?php require __DIR__ . '/../../i18n/ui.php'; ?>
 </body>
 
 </html>

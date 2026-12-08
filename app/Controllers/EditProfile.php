@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/i18n/i18n.php';
-require_once __DIR__ . '/api/dp.php';
-require_once __DIR__ . '/api/session_handler.php';
-require_once __DIR__ . '/api/auth.php';
+require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../Core/dp.php';
+require_once __DIR__ . '/../Core/session_handler.php';
+require_once __DIR__ . '/../Core/auth.php';
 
 $is_logged_in = isLoggedIn();
 requireLogin();
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($stmt->execute()) {
                 // Если аватар был заменён, переносим файл и удаляем старый
                 if ($update_avatar) {
-                    $uploadDir = __DIR__ . '/uploads/avatars/';
+                    $uploadDir = __DIR__ . '/../../uploads/avatars/';
                     if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
 
                     move_uploaded_file($_FILES['avatar']['tmp_name'], $uploadDir . $new_avatar_name);
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['username'] = $new_username;
                 $_SESSION['avatar'] = $new_avatar_name;
 
-                header('Location: AccountPage.php?updated=1');
+                header('Location: /account?updated=1');
                 exit();
             } else {
                 $message = t('profile.save_error');
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -107,14 +107,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <img src="/images/interface/logo.png" alt="Purrfect Game Logo">
             </div>
             <ul>
-                <li><a href="index.php"><span><?= t('nav.home') ?></span></a></li>
-                <li><a href="ListPage.php"><span><?= t('nav.list') ?></span></a></li>
-                <li><a href="ContactPage.php"><span><?= t('nav.contacts') ?></span></a></li>
+                <li><a href="/"><span><?= t('nav.home') ?></span></a></li>
+                <li><a href="/catalog"><span><?= t('nav.list') ?></span></a></li>
+                <li><a href="/contacts"><span><?= t('nav.contacts') ?></span></a></li>
             	</ul>
         </div>
         <div class="nav-bottom">
             <div class="user-avatar">
-                <a href="AccountPage.php">
+                <a href="/account">
                     <img height="40" width="40" src="<?= $currentAvatar ?>" alt="avatar">
                 </a>
             </div>
@@ -156,7 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit" class="luck" style="width: 100%; margin-top: 8px;"><?= t('profile.save') ?></button>
             </form>
 
-            <a href="AccountPage.php" class="back-link" style="display: block; text-align: center; margin-top: 20px;"><?= t('profile.back_to_profile') ?></a>
+            <a href="/account" class="back-link" style="display: block; text-align: center; margin-top: 20px;"><?= t('profile.back_to_profile') ?></a>
         </div>
     </div>
 
@@ -174,7 +174,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         });
     </script>
 
-    <?php require __DIR__ . '/i18n/ui.php'; ?>
+    <?php require __DIR__ . '/../../i18n/ui.php'; ?>
 </body>
 
 </html>
