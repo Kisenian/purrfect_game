@@ -62,7 +62,7 @@ INSERT INTO games (title, genre, description, release_year, image) VALUES
 INSERT INTO ratings (user_id, game_id, score, is_favorite) VALUES
     (1, 1, 10, TRUE),
     (1, 2, 6, FALSE),
-    (1, 3, 9, TRUE),
-    (2, 1, 8, TRUE),
+    (1, 3, 9, FALSE),
+    (2, 1, 8, FALSE),
     (2, 4, 10, TRUE);
 

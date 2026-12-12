@@ -44,17 +44,19 @@ try {
         exit();
     }
 
+    // Любимая (избранная) игра — это игра с оценкой, равной ровно 10
+    $is_favorite = ($score == 10) ? 1 : 0;
+
     $stmt = $conn->prepare("SELECT id FROM ratings WHERE user_id = ? AND game_id = ?");
     $stmt->bind_param("ii", $user['id'], $game_id);
     $stmt->execute();
 
     if ($stmt->get_result()->num_rows > 0) {
-        // Обновляем существующую
-        $stmt = $conn->prepare("UPDATE ratings SET score = ? WHERE user_id = ? AND game_id = ?");
-        $stmt->bind_param("iii", $score, $user['id'], $game_id);
+        // Обновляем существующую (вместе с признаком любимой игры)
+        $stmt = $conn->prepare("UPDATE ratings SET score = ?, is_favorite = ? WHERE user_id = ? AND game_id = ?");
+        $stmt->bind_param("iiii", $score, $is_favorite, $user['id'], $game_id);
     } else {
         // Создаём новую
-        $is_favorite = $score >= 8 ? 1 : 0;
         $stmt = $conn->prepare("INSERT INTO ratings (user_id, game_id, score, is_favorite) VALUES (?, ?, ?, ?)");
         $stmt->bind_param("iiii", $user['id'], $game_id, $score, $is_favorite);
     }

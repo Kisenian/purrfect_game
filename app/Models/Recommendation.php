@@ -29,12 +29,14 @@ function getRecommendations($user_id, $conn, $exclude_game_id = null, $count = 4
 
 function getAvailableGames($user_id, $conn, $exclude_game_id = null)
 {
-    $stmt = $conn->prepare("SELECT game_id FROM ratings WHERE user_id = ? AND is_favorite = TRUE");
+    // Исключаем ЛЮБЫЕ уже оценённые пользователем игры (не только любимые/избранные):
+    // задачи рулетки — предлагать то, что пользователь ещё не оценил
+    $stmt = $conn->prepare("SELECT game_id FROM ratings WHERE user_id = ?");
     $stmt->bind_param("i", $user_id);
     $stmt->execute();
-    $likedIds = array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), 'game_id');
+    $ratedIds = array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), 'game_id');
 
-    $excludeIds = $likedIds;
+    $excludeIds = $ratedIds;
     if ($exclude_game_id) {
         $excludeIds[] = $exclude_game_id;
     }

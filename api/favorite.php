@@ -26,18 +26,19 @@ if ($game_id <= 0 || !in_array($action, ['add', 'remove'])) {
 
 try {
     if ($action === 'add') {
+        // Избранная игра — это игра с оценкой ровно 10
+        $score = 10;
         // Проверяем, есть ли уже запись
         $stmt = $conn->prepare("SELECT id FROM ratings WHERE user_id = ? AND game_id = ?");
         $stmt->bind_param("ii", $user['id'], $game_id);
         $stmt->execute();
 
         if ($stmt->get_result()->num_rows > 0) {
-            // Запись есть — просто помечаем как любимое
-            $stmt = $conn->prepare("UPDATE ratings SET is_favorite = 1 WHERE user_id = ? AND game_id = ?");
-            $stmt->bind_param("ii", $user['id'], $game_id);
+            // Запись есть — обновляем оценку до 10 и помечаем как любимое
+            $stmt = $conn->prepare("UPDATE ratings SET score = ?, is_favorite = 1 WHERE user_id = ? AND game_id = ?");
+            $stmt->bind_param("iii", $score, $user['id'], $game_id);
         } else {
             // Записи нет — создаём с максимальной оценкой (10)
-            $score = 10;
             $stmt = $conn->prepare("INSERT INTO ratings (user_id, game_id, score, is_favorite) VALUES (?, ?, ?, 1)");
             $stmt->bind_param("iii", $user['id'], $game_id, $score);
         }

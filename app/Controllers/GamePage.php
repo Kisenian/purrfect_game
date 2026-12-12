@@ -224,7 +224,7 @@ while ($row = $result->fetch_assoc()) {
         };
 
         const gameId = <?= $game_id ?>;
-        const currentScore = <?= $current_score ?>;
+        let currentScore = <?= $current_score ?>;
         const starsContainer = document.getElementById('starsContainer');
         const starWrappers = starsContainer.querySelectorAll('.star-wrapper');
         const heartContainer = document.getElementById('heartContainer');
@@ -264,6 +264,9 @@ while ($row = $result->fetch_assoc()) {
                     const response = await fetch('/api/rating', { method: 'POST', body: formData, credentials: 'same-origin' });
                     const data = await response.json();
                     if (data.success) {
+                        // Запоминаем зафиксированную оценку, чтобы звёзды не сбрасывались
+                        // при уводе мыши (mouseleave опирается на currentScore)
+                        currentScore = data.score;
                         if (data.score === 10) {
                             animateStarsToHeart();
                         } else {
